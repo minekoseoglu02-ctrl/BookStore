@@ -1,0 +1,209 @@
+﻿@model BookStore.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Hesabım";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Hesabım | Kitap Dünyası</title>
+
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <style>
+            body {
+                background: #f8f6f1;
+                font-family: Arial, sans-serif;
+                color: #26344a;
+            }
+
+            .navbar-custom {
+                background: #26344a;
+                padding: 20px 7%;
+            }
+
+            .brand {
+                color: #e9c982;
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .brand:hover {
+                color: white;
+                text-decoration: none;
+            }
+
+            .profile-container {
+                max-width: 850px;
+                margin: 60px auto;
+                padding: 0 20px;
+            }
+
+            .profile-card {
+                background: white;
+                border-radius: 15px;
+                padding: 35px;
+                box-shadow: 0 5px 25px rgba(0,0,0,.06);
+            }
+
+            .profile-icon {
+                width: 85px;
+                height: 85px;
+                background: #26344a;
+                color: #e9c982;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 38px;
+                margin: 0 auto 20px;
+            }
+
+            .profile-title {
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 8px;
+            }
+
+            .profile-subtitle {
+                text-align: center;
+                color: #888;
+                margin-bottom: 35px;
+            }
+
+            .info-box {
+                background: #f8f6f1;
+                border-radius: 9px;
+                padding: 16px 20px;
+                margin-bottom: 15px;
+            }
+
+            .info-label {
+                color: #888;
+                font-size: 13px;
+                margin-bottom: 6px;
+            }
+
+            .info-value {
+                font-weight: bold;
+                font-size: 16px;
+                overflow-wrap: anywhere;
+            }
+
+            .btn-custom {
+                background: #26344a;
+                color: white;
+                border-radius: 8px;
+                padding: 11px 20px;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .btn-custom:hover {
+                background: #b38b42;
+                color: white;
+                text-decoration: none;
+            }
+
+            .btn-gold {
+                background: #b38b42;
+                color: white;
+            }
+
+            .btn-gold:hover {
+                background: #26344a;
+                color: white;
+            }
+
+            footer {
+                text-align: center;
+                padding: 25px;
+                color: #888;
+            }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom">
+        <a href="/" class="brand">
+            <i class="fas fa-book-open mr-2"></i>
+            BOOKSTORE
+        </a>
+    </nav>
+
+    <!-- PROFİL -->
+    <div class="profile-container">
+
+        <div class="profile-card">
+
+            <div class="profile-icon">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <h2 class="profile-title">Hesabım</h2>
+
+            <p class="profile-subtitle">
+                Kişisel hesap bilgilerin
+            </p>
+
+            <div class="info-box">
+                <div class="info-label">Ad</div>
+                <div class="info-value">
+                    @Model.FirstName
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Soyad</div>
+                <div class="info-value">
+                    @Model.LastName
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">E-posta</div>
+                <div class="info-value">
+                    @Model.Email
+                </div>
+            </div>
+
+            <div class="info-box">
+                <div class="info-label">Kullanıcı Adı</div>
+                <div class="info-value">
+                    @Model.UserName
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+
+                <a href="/Orders/MyOrders" class="btn-custom btn-gold mr-2">
+                    <i class="fas fa-shopping-bag mr-2"></i>
+                    Siparişlerim
+                </a>
+
+                <a href="/" class="btn-custom">
+                    <i class="fas fa-home mr-2"></i>
+                    Mağazaya Dön
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Kitap Dünyası | Tüm Hakları Saklıdır.
+    </footer>
+
+</body>
+</html>

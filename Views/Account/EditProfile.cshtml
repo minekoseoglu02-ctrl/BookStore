@@ -1,0 +1,188 @@
+﻿@model BookStore.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Bilgilerimi Düzenle";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bilgilerimi Düzenle | BOOKSTORE</title>
+
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+
+    <style>
+            body {
+                background: #f8f6f1;
+                font-family: Arial, sans-serif;
+                color: #26344a;
+            }
+
+            .navbar-custom {
+                background: #26344a;
+                padding: 20px 7%;
+            }
+
+            .brand {
+                color: #e9c982;
+                font-size: 24px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .container-custom {
+                max-width: 700px;
+                margin: 55px auto;
+                padding: 0 20px;
+            }
+
+            .profile-card {
+                background: white;
+                border-radius: 15px;
+                padding: 35px;
+                box-shadow: 0 5px 25px rgba(0,0,0,.06);
+            }
+
+            h2 {
+                text-align: center;
+                font-weight: bold;
+                margin-bottom: 10px;
+            }
+
+            .subtitle {
+                text-align: center;
+                color: #888;
+                margin-bottom: 30px;
+            }
+
+            .form-label {
+                font-weight: bold;
+                margin-bottom: 8px;
+            }
+
+            .form-control {
+                width: 100%;
+                box-sizing: border-box;
+                padding: 13px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                font-size: 15px;
+            }
+
+                .form-control:focus {
+                    outline: none;
+                    border-color: #b38b42;
+                }
+
+            .btn-custom {
+                display: inline-block;
+                padding: 12px 22px;
+                border-radius: 8px;
+                text-decoration: none;
+                border: none;
+                cursor: pointer;
+                background: #26344a;
+                color: white;
+                font-size: 15px;
+            }
+
+                .btn-custom:hover {
+                    background: #b38b42;
+                    color: white;
+                }
+
+            .btn-gold {
+                background: #b38b42;
+            }
+
+                .btn-gold:hover {
+                    background: #26344a;
+                }
+
+            .text-danger {
+                color: #c0392b;
+                font-size: 13px;
+            }
+
+            footer {
+                text-align: center;
+                padding: 25px;
+                color: #888;
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-custom">
+        <a href="/" class="brand">
+            <i class="fas fa-book-open"></i>
+            BOOKSTORE
+        </a>
+    </nav>
+
+    <div class="container-custom">
+        <div class="profile-card">
+
+            <h2>Bilgilerimi Düzenle</h2>
+
+            <p class="subtitle">
+                Hesap bilgilerini buradan güncelleyebilirsin.
+            </p>
+
+            <form asp-controller="Account"
+                  asp-action="EditProfile"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <label class="form-label">Ad</label>
+                <input asp-for="FirstName"
+                       class="form-control"
+                       required />
+
+                <label class="form-label">Soyad</label>
+                <input asp-for="LastName"
+                       class="form-control"
+                       required />
+
+                <label class="form-label">Kullanıcı Adı</label>
+                <input asp-for="UserName"
+                       class="form-control"
+                       required />
+
+                <label class="form-label">E-posta</label>
+                <input asp-for="Email"
+                       class="form-control"
+                       readonly />
+
+                <div style="text-align:center; margin-top:15px;">
+
+                    <button type="submit" class="btn-custom btn-gold">
+                        <i class="fas fa-save"></i>
+                        Değişiklikleri Kaydet
+                    </button>
+
+                    <a href="/Account/Profile" class="btn-custom">
+                        Vazgeç
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <footer>
+        © 2026 BOOKSTORE | Tüm Hakları Saklıdır.
+    </footer>
+
+</body>
+</html>

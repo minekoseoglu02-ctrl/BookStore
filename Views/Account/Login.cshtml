@@ -1,0 +1,155 @@
+﻿@{
+    ViewData["Title"] = "Giriş Yap";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Giriş Yap - Kitap Dünyası</title>
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #f3f4f6;
+                font-family: Arial, sans-serif;
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 420px;
+                padding: 40px;
+                background: white;
+                border-radius: 14px;
+                box-shadow: 0 8px 30px rgba(0,0,0,.08);
+            }
+
+            h2 {
+                text-align: center;
+                color: #333;
+                margin-bottom: 8px;
+            }
+
+            .subtitle {
+                text-align: center;
+                color: #777;
+                margin-bottom: 30px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                color: #444;
+            }
+
+            input {
+                width: 100%;
+                padding: 13px;
+                border: 1px solid #ddd;
+                border-radius: 7px;
+                font-size: 15px;
+            }
+
+                input:focus {
+                    outline: none;
+                    border-color: #4e73df;
+                }
+
+            button {
+                width: 100%;
+                padding: 13px;
+                background: #4e73df;
+                color: white;
+                border: none;
+                border-radius: 7px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+                button:hover {
+                    background: #3759b5;
+                }
+
+            .register-link {
+                text-align: center;
+                margin-top: 22px;
+                color: #666;
+            }
+
+            a {
+                color: #4e73df;
+                text-decoration: none;
+            }
+
+            .error {
+                color: #e3342f;
+                font-size: 13px;
+                margin-bottom: 12px;
+            }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h2>Kitap Dünyası</h2>
+        <p class="subtitle">Hesabına giriş yap ve keşfetmeye devam et.</p>
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="error">
+                @Html.ValidationSummary()
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-posta</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="E-posta adresiniz"
+                       required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Şifre</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Şifreniz"
+                       required />
+            </div>
+
+            <button type="submit">Giriş Yap</button>
+
+        </form>
+
+        <div class="register-link">
+            Henüz hesabın yok mu?
+            <a asp-controller="Account" asp-action="Register">Üye Ol</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
+

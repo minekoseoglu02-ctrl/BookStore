@@ -1,0 +1,116 @@
+﻿@model List<BookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Sipariş Yönetimi";
+}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">
+        <i class="fas fa-box"></i> Sipariş Yönetimi
+    </h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Henüz sipariş bulunmuyor.
+        </div>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card shadow mb-4">
+
+                <div class="card-header bg-dark text-white">
+                    Sipariş No: @order.Id
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Müşteri:</strong> @order.FullName</p>
+
+                    <p><strong>Telefon:</strong> @order.Phone</p>
+
+                    <p><strong>Adres:</strong> @order.Address</p>
+
+                    <p>
+                        <strong>Tarih:</strong>
+                        @order.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+
+                    <hr />
+
+                    <h5>Sipariş İçeriği</h5>
+
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <p>
+                            @item.BookTitle -
+                            @item.Quantity adet -
+                            @((item.Price * item.Quantity).ToString("N2")) ₺
+                        </p>
+                    }
+
+                    <hr />
+
+                    <h5 class="text-success">
+                        Toplam: @order.TotalPrice.ToString("N2") ₺
+                    </h5>
+
+                    <form asp-controller="Admin"
+                          asp-action="UpdateOrderStatus"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="id"
+                               value="@order.Id" />
+
+                        <div class="form-group mt-3">
+
+                            <label>Sipariş Durumu</label>
+
+                            <select name="status" class="form-control">
+
+                                @foreach (var status in new[]
+                                {
+                                    "Beklemede",
+                                    "Hazırlanıyor",
+                                    "Kargoya Verildi",
+                                    "Teslim Edildi",
+                                    "İptal Edildi"
+                                })
+                                {
+                                    if (order.Status == status)
+                                    {
+                                        <option value="@status" selected>
+                                            @status
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@status">
+                                            @status
+                                        </option>
+                                    }
+                                }
+
+                            </select>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary mt-3">
+                            Durumu Güncelle
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

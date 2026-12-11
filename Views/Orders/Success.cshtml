@@ -1,0 +1,67 @@
+﻿@model BookStore.Models.Order
+
+@{
+    ViewData["Title"] = "Sipariş Tamamlandı";
+}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow text-center">
+
+        <div class="card-body p-5">
+
+            <div class="mb-4">
+                <i class="fas fa-check-circle text-success"
+                   style="font-size:70px;"></i>
+            </div>
+
+            <h2 class="text-success">
+                Siparişiniz Alındı!
+            </h2>
+
+            <p class="mt-3">
+                Siparişiniz başarıyla oluşturuldu.
+            </p>
+
+            <hr />
+
+            <h5>Sipariş Bilgileri</h5>
+
+            <p>
+                <strong>Sipariş No:</strong>
+                @Model.Id
+            </p>
+
+            <p>
+                <strong>Ad Soyad:</strong>
+                @Model.FullName
+            </p>
+
+            <p>
+                <strong>Sipariş Tarihi:</strong>
+                @Model.OrderDate.ToString("dd.MM.yyyy HH:mm")
+            </p>
+
+            <p>
+                <strong>Sipariş Durumu:</strong>
+                <span class="badge bg-warning text-dark">
+                    @Model.Status
+                </span>
+            </p>
+
+            <hr />
+
+            <h4 class="text-success">
+                Toplam:
+                @Model.TotalPrice.ToString("N2") ₺
+            </h4>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="btn btn-primary mt-4">
+                Alışverişe Devam Et
+            </a>
+
+        </div>
+    </div>
+</div>

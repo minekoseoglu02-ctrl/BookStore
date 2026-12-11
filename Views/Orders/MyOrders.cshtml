@@ -1,0 +1,73 @@
+﻿@model List<BookStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Siparişlerim";
+}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4">
+        <i class="fas fa-box"></i> Siparişlerim
+    </h2>
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Henüz siparişiniz bulunmuyor.
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-primary">
+            Alışverişe Başla
+        </a>
+    }
+    else
+    {
+        @foreach (var order in Model)
+        {
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-dark text-white">
+                    Sipariş No: @order.Id
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <strong>Tarih:</strong>
+                        @order.OrderDate.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+
+                    <p>
+                        <strong>Durum:</strong>
+                        <span class="badge bg-warning text-dark">
+                            @order.Status
+                        </span>
+                    </p>
+
+                    <hr />
+
+                    <h5>Kitaplar</h5>
+
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <p>
+                            @item.BookTitle
+                            - @item.Quantity adet
+                            - @((item.Price * item.Quantity).ToString("N2")) ₺
+                        </p>
+                    }
+
+                    <hr />
+
+                    <h5 class="text-success">
+                        Toplam: @order.TotalPrice.ToString("N2") ₺
+                    </h5>
+
+                </div>
+            </div>
+        }
+    }
+
+</div>

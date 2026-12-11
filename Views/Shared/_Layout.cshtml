@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - BookStore</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BookStore.styles.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand fw-bold fs-3"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    📚 BookStore
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <!-- SOL MENÜ -->
+                    <ul class="navbar-nav me-auto ms-4">
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+                                Ana Sayfa
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="kitaplar">
+                                Kitaplar
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Home"
+                               asp-action="Index"
+                               asp-fragment="hakkimizda">
+                                Hakkımızda
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <!-- SAĞ MENÜ -->
+                    <ul class="navbar-nav align-items-lg-center">
+
+                        <!-- SEPET -->
+                        <li class="nav-item me-3">
+                            <a class="nav-link fw-semibold"
+                               asp-controller="Cart"
+                               asp-action="Index">
+                                🛒 Sepetim
+                            </a>
+                        </li>
+
+                        <!-- KULLANICI -->
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link dropdown-toggle fw-semibold"
+                               href="#"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+                                👤 Hesabım
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+
+                                <li>
+                                    <span class="dropdown-item-text">
+                                        Kullanıcı hesabı
+                                    </span>
+                                </li>
+
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+
+                                <li>
+                                    <span class="dropdown-item-text text-muted">
+                                        Giriş ve kayıt işlemleri yakında.
+                                    </span>
+                                </li>
+
+                            </ul>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- SAYFA İÇERİĞİ -->
+    <div class="container mt-4">
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+
+    </div>
+
+
+    <!-- ALT BİLGİ -->
+    <footer class="border-top mt-5 py-4">
+
+        <div class="container text-center text-muted">
+
+            <p class="mb-1">
+                © 2026 BookStore
+            </p>
+
+            <p class="mb-0">
+                Kitapların dünyasına hoş geldiniz.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

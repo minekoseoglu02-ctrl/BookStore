@@ -1,0 +1,66 @@
+﻿@{
+    ViewData["Title"] = "Siparişi Tamamla";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3 class="mb-0">Sipariş Bilgileri</h3>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form asp-controller="Orders"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Ad Soyad</label>
+                    <input type="text"
+                           name="fullName"
+                           class="form-control"
+                           placeholder="Adınız ve soyadınız"
+                           required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label>Telefon</label>
+                    <input type="tel"
+                           name="phone"
+                           class="form-control"
+                           placeholder="05XXXXXXXXX"
+                           required />
+                </div>
+
+                <div class="form-group mb-4">
+                    <label>Teslimat Adresi</label>
+                    <textarea name="address"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Açık adresiniz"
+                              required></textarea>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success btn-lg w-100">
+                    <i class="fas fa-check-circle"></i>
+                    Siparişi Onayla
+                </button>
+
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="btn btn-secondary mt-3 w-100">
+                    Sepete Geri Dön
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>

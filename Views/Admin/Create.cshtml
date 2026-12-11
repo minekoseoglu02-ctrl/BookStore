@@ -1,0 +1,64 @@
+﻿@model BookStore.Models.Book
+
+@{
+    ViewData["Title"] = "Yeni Kitap Ekle";
+}
+
+<div class="container mt-4">
+
+    <h2>Yeni Kitap Ekle</h2>
+
+    <form asp-action="Create" method="post">
+
+        <div class="form-group mb-3">
+            <label asp-for="Title">Kitap Adı</label>
+            <input asp-for="Title" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Author">Yazar</label>
+            <input asp-for="Author" class="form-control" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Price">Fiyat</label>
+            <input asp-for="Price" class="form-control" type="number" step="0.01" />
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Category">Kategori</label>
+
+            <select asp-for="Category" class="form-control">
+                <option value="">Kategori Seçiniz</option>
+                <option value="Roman">Roman</option>
+                <option value="Tarih">Tarih</option>
+                <option value="Bilim">Bilim</option>
+                <option value="Polisiye">Polisiye</option>
+                <option value="Kişisel Gelişim">Kişisel Gelişim</option>
+                <option value="Felsefe">Felsefe</option>
+                <option value="Çocuk">Çocuk</option>
+                <option value="Edebiyat">Edebiyat</option>
+            </select>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Description">Açıklama</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="ImageUrl">Resim URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Kitabı Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Geri Dön
+        </a>
+
+    </form>
+
+</div>

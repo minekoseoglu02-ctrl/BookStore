@@ -1,0 +1,200 @@
+﻿@model BookStore.Models.Book
+
+@{
+    ViewData["Title"] = Model.Title;
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@Model.Title | BookStore</title>
+
+    <link href="~/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="~/css/sb-admin-2.min.css" rel="stylesheet">
+
+    <style>
+            body {
+                background: #f8f6f1;
+                font-family: Arial, sans-serif;
+                color: #26344a;
+            }
+
+            .navbar-custom {
+                background: #26344a;
+                padding: 20px 7%;
+            }
+
+            .brand {
+                color: #e9c982;
+                font-size: 25px;
+                font-weight: bold;
+                text-decoration: none;
+            }
+
+            .detail-container {
+                background: white;
+                border-radius: 15px;
+                padding: 40px;
+                margin-top: 65px;
+                box-shadow: 0 5px 20px rgba(0,0,0,.07);
+            }
+
+            .book-image {
+                width: 100%;
+                max-height: 430px;
+                object-fit: contain;
+                padding: 15px;
+                background: #f1eee7;
+                border-radius: 10px;
+            }
+
+            .book-title {
+                font-size: 30px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+
+            .book-author {
+                color: #888;
+                font-size: 17px;
+            }
+
+            .book-price {
+                color: #b38b42;
+                font-size: 29px;
+                font-weight: bold;
+                margin: 25px 0;
+            }
+
+            .book-description {
+                line-height: 1.9;
+                color: #666;
+                font-size: 16px;
+            }
+
+            .btn-shop {
+                background: #26344a;
+                color: white;
+                padding: 13px 25px;
+                border-radius: 8px;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+                .btn-shop:hover {
+                    background: #b38b42;
+                    color: white;
+                }
+
+            .btn-back {
+                color: #26344a;
+                text-decoration: none;
+                display: inline-block;
+                margin-top: 25px;
+            }
+
+            footer {
+                background: #26344a;
+                color: white;
+                text-align: center;
+                padding: 25px;
+                margin-top: 70px;
+            }
+
+            @@media(max - width: 768px)
+
+            {
+                .detail-container {
+                    padding: 20px;
+                    margin-top: 25px;
+                }
+
+                .book-title {
+                    font-size: 24px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar-custom">
+        <a href="/" class="brand">
+            <i class="fas fa-book-open"></i> BOOKSTORE
+        </a>
+    </nav>
+
+    <div class="container">
+        <div class="detail-container">
+            <div class="row align-items-center">
+
+                <div class="col-md-5 mb-4">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl"
+                             class="book-image"
+                             alt="@Model.Title">
+                    }
+                    else
+                    {
+                        <div class="book-image d-flex align-items-center justify-content-center">
+                            <i class="fas fa-book fa-5x text-secondary"></i>
+                        </div>
+                    }
+                </div>
+
+                <div class="col-md-7">
+
+                    <h1 class="book-title">@Model.Title</h1>
+
+                    <p class="book-author">
+                        <i class="fas fa-user-edit"></i>
+                        @Model.Author
+                    </p>
+
+                    <div class="book-price">
+                        @Model.Price.ToString("N2") ₺
+                    </div>
+
+                    <h5>Kitap Hakkında</h5>
+
+                    <p class="book-description">
+                        @if (!string.IsNullOrWhiteSpace(Model.Description))
+                        {
+                            @Model.Description
+                        }
+                        else
+                        {
+                            <span>Bu kitap için henüz açıklama eklenmemiş.</span>
+                        }
+                    </p>
+
+                    <a asp-controller="Cart"
+                       asp-action="Add"
+                       asp-route-id="@Model.Id"
+                       class="btn-shop mt-3">
+                        <i class="fas fa-shopping-cart"></i>
+                        Sepete Ekle
+                    </a>
+
+                    <br>
+
+                    <a href="/" class="btn-back">
+                        <i class="fas fa-arrow-left"></i>
+                        Ana Sayfaya Dön
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 BOOKSTORE | Tüm Hakları Saklıdır.
+    </footer>
+
+</body>
+</html>
